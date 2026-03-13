@@ -1,0 +1,41 @@
+/* ============================================
+   Global Styles & Variables
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #1a1209;
+  --parchment: #fdf8f0;
+  --warm-white: #fffef9;
+  --amber: #c8841a;
+  --amber-light: #f0a830;
+  --amber-pale: #fef3dc;
+  --forest: #2d4a2d;
+  --forest-light: #4a7c4a;
+  --crimson: #9b2335;
+  --slate: #5a5145;
+  --slate-light: #8a7d6e;
+  --border: #e8dcc8;
+  --shadow-sm: 0 2px 8px rgba(26,18,9,0.08);
+  --shadow-md: 0 8px 32px rgba(26,18,9,0.12);
+  --shadow-lg: 0 20px 60px rgba(26,18,9,0.18);
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background-color: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+}

@@ -1,0 +1,141 @@
+<div class="notification" *ngIf="notification.message" [ngClass]="notification.type">
+  <span class="notif-icon">{{ notification.type === 'success' ? '✓' : '✕' }}</span>
+  {{ notification.message }}
+</div>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <h1>BookShelf</h1>
+        <span class="tagline">Your Personal Library Manager</span>
+      </div>
+    </div>
+    <button class="btn-primary" (click)="openAddForm()">
+      <span>＋</span> Add New Book
+    </button>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <span class="stat-number">{{ books.length }}</span>
+      <span class="stat-label">Total Books</span>
+    </div>
+    
+    <div class="stat-card">
+      <span class="stat-number" style="font-size: 1.4rem;">
+        {{ books.length > 0 ? (books[books.length - 1].author.length > 15 ? (books[books.length - 1].author | slice:0:15) + '...' : books[books.length - 1].author) : '—' }}
+      </span>
+      <span class="stat-label">Latest Added Author</span>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your library...</p>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && books.length === 0">
+    <div class="empty-icon">📖</div>
+    <h2>Your library is empty</h2>
+    <p>Start adding books to build your collection</p>
+    <button class="btn-primary" (click)="openAddForm()">Add Your First Book</button>
+  </div>
+
+  <div class="table-container" *ngIf="!isLoading && books.length > 0">
+    <table class="books-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Publication Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books; let i = index" class="book-row">
+          <td class="row-num">{{ i + 1 }}</td>
+          <td class="book-title">{{ book.title }}</td>
+          <td class="book-author">{{ book.author }}</td>
+          <td class="book-isbn"><code>{{ book.isbn }}</code></td>
+          <td class="book-date">{{ formatDate(book.publicationDate) }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="openEditForm(book)" title="Edit">
+              ✏️ Edit
+            </button>
+            <button class="btn-delete" (click)="deleteBook(book.id, book.title)" title="Delete">
+              🗑️ Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div class="modal-overlay" *ngIf="isFormVisible" (click)="closeForm()"></div>
+
+<div class="modal" *ngIf="isFormVisible">
+  <div class="modal-header">
+    <h2>{{ isEditing ? '✏️ Edit Book' : '➕ Add New Book' }}</h2>
+    <button class="modal-close" (click)="closeForm()">✕</button>
+  </div>
+
+  <div class="modal-body">
+    <div class="form-group">
+      <label for="title">Title <span class="required">*</span></label>
+      <input
+        id="title"
+        type="text"
+        placeholder="Enter book title"
+        [(ngModel)]="currentBook.title"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="author">Author <span class="required">*</span></label>
+      <input
+        id="author"
+        type="text"
+        placeholder="Enter author name"
+        [(ngModel)]="currentBook.author"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="isbn">ISBN</label>
+      <input
+        id="isbn"
+        type="text"
+        placeholder="e.g. 978-0743273565"
+        [(ngModel)]="currentBook.isbn"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="pubDate">Publication Date</label>
+      <input
+        id="pubDate"
+        type="date"
+        [(ngModel)]="currentBook.publicationDate"
+        class="form-input"
+      />
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn-cancel" (click)="closeForm()">Cancel</button>
+    <button class="btn-primary" (click)="saveBook()">
+      {{ isEditing ? 'Update Book' : 'Add Book' }}
+    </button>
+  </div>
+</div>
